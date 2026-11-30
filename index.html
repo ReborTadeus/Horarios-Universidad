@@ -156,7 +156,7 @@ details.sg .opt{border:0;border-top:1px solid var(--line);border-radius:0;margin
 {
 /* ---------- Malla (Ing. en Ciencias de la Computación) ---------- */
 // [código, nombre, extras ('E' ejercicios, 'L' laboratorio), créditos]
-const MALLA = {
+const MALLA_CMP = {
  1:[['MAT 1401','Álgebra Lineal 1','E',3],['MAT 1201','Cálculo Diferencial','E',3],['CMP 1001','Taller de Ing. Cs. Computación','',3],['ESP 1001','Escritura Académica','',3],['ECN 1001','Introducción a la Economía','',3],['ESL 0001','Inglés Nivel 1','',0],['ESL 0002','Inglés Nivel 2','',0]],
  2:[['MAT 1202','Cálculo Integral','E',3],['CMP 1101','Programación en C++','E',3],['ARL 1001','Autoconocimiento','',3],['ARL 1002','Cosmos','',3],['HUM','Humanidades (LIT/FIL/ARH/ESC)','',3],['ESL 0003','Inglés Nivel 3','',0],['ESL 0004','Inglés Nivel 4','',0]],
  3:[['FIS 2701','Física para Ing. 1','EL',3],['MAT 2203','Cálculo Vectorial','',3],['MAT 2004','Matemáticas Discretas','',3],['CMP 2102','Programación Avanzada en C++','',3],['ARL 2001','Ser y Cosmos','',3],['ESL 0005','Inglés Nivel 5','',0],['ESL 0006','Inglés Nivel 6','',0]],
@@ -167,6 +167,24 @@ const MALLA = {
  8:[['CMP 5006','Seguridad Informática','',3],['CMP 4002','Base de Datos','',3],['CMP 4008','Desarrollo de Software Moderno','',3],['OPT 3','Optativa 3/3','',3],['ELECTIVA 2','Electiva Libre 2/2','',3]],
  9:[['CMP 5002','Fund. Ciencia de Datos','',3],['CMP 5001','Aplicaciones Distribuidas','',3],['CMP 5007','Hacking Ético','',3],['CMP 5992','Proyecto Integrador CMP','',5],['ING 0001','Coloquios','',1]]
 };
+
+// Ingeniería Industrial (malla V1.0.0, 9 semestres)
+const MALLA_IIN = {
+ 1:[['MAT 1201','Cálculo Diferencial','E',3],['QUI 1003','Química General 1','EL',3],['IIN 1002','Taller Ingeniería Industrial','',3],['ECN 1001','Introducción a la Economía','',3],['ARL 1001','Autoconocimiento','',3],['ESL 0001','Inglés Nivel 1','',0],['ESL 0002','Inglés Nivel 2','',0]],
+ 2:[['ESP 1001','Escritura Académica','',3],['MAT 1202','Cálculo Integral','E',3],['MAT 1401','Álgebra Lineal','E',3],['CMP 1002','Programación en Python','E',3],['ARL 1002','Cosmos','',3],['ESL 0003','Inglés Nivel 3','',0],['ESL 0004','Inglés Nivel 4','',0]],
+ 3:[['FIS 2701','Física para Ing. 1','EL',3],['MAT 2008','Probabilidad y Estadística','E',3],['ARL 2001','Ser y Cosmos','',3],['MAT 2203','Cálculo Vectorial','',3],['HUM','Humanidades (LIT/FIL/ARH/ESC)','',3],['ESL 0005','Inglés Nivel 5','',0],['ESL 0006','Inglés Nivel 6','',0]],
+ 4:[['IIN 2001','Modelos Estadísticos Avanzados','',3],['IIN 2002','Analítica y Power BI','',3],['IIN 2101','Modelos de Optimización','L',3],['FIS 2702','Física para Ing. 2','EL',3],['ARTE','Arte (ART/MUS/DAN/TEA)','',3]],
+ 5:[['DEP 0010','Deportes','',1],['IIN 3003','Gestión y Manejo de Datos','L',3],['ADM 3002','Emprendimiento','',3],['IIN 3001','Pronósticos e Inventarios','',3],['IIN 3002','Gestión por Procesos','',3],['CCSS','CCSS (HIS/SOC/ANT/POL/REL/PSI)','',3]],
+ 6:[['GST 0010','Cultura Gastronómica','',1],['IIN 3007E','AI for Business','L',3],['IIN 3006','Ergonomía','',3],['IIN 3008','Diseño de Plantas','',3],['PRC 2000','Aprendizaje y Servicio PASEC','',3],['IIN 3009','Control Est. de Procesos','L',3]],
+ 7:[['IIN 3005','Diseño de Experimentos','L',3],['IIN 4013','Logística y Cad. de Suministro','',3],['IIN 4011','Gestión de Proyectos','',3],['ELECTIVA 1','Electiva Libre 1/2','',3],['OPT 1','Optativa IIN 1/3','',3]],
+ 8:[['INA 4080','Seguridad, Salud y Ambiente','',3],['IIN 5001','Diseño de Nuevos Productos','',3],['IIN 4014','Gestión de la Calidad','',3],['IIN 4005','Simulación de Sistemas','L',3],['ELECTIVA 2','Electiva Libre 2/2','',3]],
+ 9:[['ING 0001','Coloquios','',1],['IIN 4009','Factores Humanos','',3],['OPT 2','Optativa IIN 2/3','',3],['OPT 3','Optativa IIN 3/3','',3],['IIN 5992','Proyecto Práctico IISE','',5]]
+};
+const CARRERAS={
+ cmp:{n:'Ingeniería en Ciencias de la Computación',s:'Computación',m:MALLA_CMP},
+ iin:{n:'Ingeniería Industrial',s:'Industrial',m:MALLA_IIN}
+};
+const careerOf=s=>CARRERAS[(s&&s.car)||'cmp']||CARRERAS.cmp;
 const COLORS=['#d64545','#2f7fd1','#e08a1e','#2e9e6a','#8a55c9','#d14b8f','#1f9aa8','#b98a12','#5767d6','#c2562b','#4c9a2a','#7a5c48'];
 const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb'];
 const DAYS_L=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
@@ -212,7 +230,7 @@ const schedOf=id=>db.schedules.find(s=>s.id===id);
 const inFolder=id=>db.schedules.filter(s=>s.folder===id).sort((a,b)=>b.updated-a.updated);
 function newFolder(name){const f={id:uid(),name:name.trim()||'Sin nombre',created:Date.now()};db.folders.push(f);persist();return f}
 function subjFromMalla(row,used){const c=COLORS.find(x=>!used.includes(x))||COLORS[used.length%COLORS.length];used.push(c);return{id:uid(),code:row[0],base:row[0],name:row[1],x:row[2],cr:row[3],color:c}}
-function mallaRow(code){for(const k in MALLA){const r=MALLA[k].find(q=>q[0]===code);if(r)return r}return null}
+function mallaRow(code,M=careerOf(cur).m){for(const k in M){const r=M[k].find(q=>q[0]===code);if(r)return r}return null}
 function kindsOf(sub){return['T',...sub.x.split('')]}
 function credits(s){return s.subjects.reduce((a,b)=>a+(+b.cr||0),0)}
 function dateTxt(t){return new Date(t).toLocaleDateString('es-EC',{day:'numeric',month:'short'})}
@@ -270,7 +288,7 @@ function topbar(title,back=true,extra=''){return`<header class="top">${back?`<bu
 function vHome(){
  const n=db.schedules.length;
  app.innerHTML=`${topbar('Mis Horarios',false)}<main class="main">
- <div class="hero"><p>Ingeniería en Ciencias de la Computación · ${n} ${n===1?'horario guardado':'horarios guardados'}</p></div>
+ <div class="hero"><p>Computación e Industrial · ${n} ${n===1?'horario guardado':'horarios guardados'}</p></div>
  <div class="big">
   <button class="bigc" data-act="crear"><span class="ic">${I.plus}</span><span><b>Crear horario</b><span class="mute small">Elige el semestre y arrastra tus materias a la grilla</span></span></button>
   <button class="bigc" data-act="horarios"><span class="ic">${I.folder}</span><span><b>Horarios</b><span class="mute small">${db.folders.length} ${db.folders.length===1?'carpeta':'carpetas'} · abre o descarga tus horarios</span></span></button>
@@ -285,8 +303,14 @@ function vHome(){
 }
 
 function vCrear(){
- app.innerHTML=`${topbar('Crear horario')}<main class="main"><h2>¿Para qué semestre es el horario?</h2>
- <div class="sems">${Object.keys(MALLA).map(k=>`<button class="sem" data-act="pick-sem" data-k="${k}"><b>${k}</b><span>${MALLA[k].slice(0,3).map(r=>esc(r[1])).join(' · ')}…</span></button>`).join('')}</div>
+ if(!route.car||!CARRERAS[route.car]){
+  app.innerHTML=`${topbar('Crear horario')}<main class="main"><h2>¿De qué carrera es el horario?</h2><div class="big">
+  ${Object.entries(CARRERAS).map(([k,c])=>`<button class="bigc" data-act="pick-car" data-k="${k}"><span class="ic">${I.cal}</span><span><b>${esc(c.n)}</b><span class="mute small">${Object.keys(c.m).length} semestres · ${esc(c.m[1].slice(0,3).map(r=>r[1]).join(', '))}…</span></span></button>`).join('')}</div></main>`;
+  return;
+ }
+ const C=CARRERAS[route.car],M=C.m;
+ app.innerHTML=`${topbar(C.s)}<main class="main"><h2>¿Para qué semestre es el horario?</h2><p class="mute small" style="margin:-6px 0 14px">${esc(C.n)}</p>
+ <div class="sems">${Object.keys(M).map(k=>`<button class="sem" data-act="pick-sem" data-k="${k}"><b>${k}</b><span>${M[k].slice(0,3).map(r=>esc(r[1])).join(' · ')}…</span></button>`).join('')}</div>
  <p class="mute small" style="margin-top:16px">Luego podrás agregar materias de otros semestres, optativas o una materia personalizada.</p></main>`;
 }
 
@@ -295,7 +319,8 @@ function vCrear2(){
  let sel=route.folder&&folderOf(route.folder)?route.folder:(db.folders.length?db.folders[db.folders.length-1].id:'__new');
  const draw=()=>{
   const nameV=$('#sname')?$('#sname').value:`Horario semestre ${sem}`;
-  app.innerHTML=`${topbar(`Semestre ${sem}`)}<main class="main"><h2>¿Dónde lo guardo?</h2>
+  const C=CARRERAS[route.car]||CARRERAS.cmp;
+  app.innerHTML=`${topbar(`${C.s} · Semestre ${sem}`)}<main class="main"><h2>¿Dónde lo guardo?</h2>
   <label class="field"><span>Nombre del horario</span><input class="inp" id="sname" value="${esc(nameV)}" maxlength="60"></label>
   <div class="field"><span>Carpeta</span>
    ${db.folders.length?'':'<p class="mute small" style="margin:0 0 8px">Aún no tienes carpetas. Crea una para empezar.</p>'}
@@ -309,7 +334,7 @@ function vCrear2(){
    let fid=sel;
    if(sel==='__new'){const n=$('#fname').value.trim();if(!n){toast('Escribe un nombre para la carpeta');$('#fname').focus();return}fid=newFolder(n).id}
    const used=[];
-   const s={id:uid(),folder:fid,name:$('#sname').value.trim()||`Horario semestre ${sem}`,sem:+sem,subjects:MALLA[sem].map(r=>subjFromMalla(r,used)),blocks:[],showSat:false,created:Date.now(),updated:Date.now()};
+   const s={id:uid(),folder:fid,name:$('#sname').value.trim()||`Horario semestre ${sem}`,car:route.car||'cmp',sem:+sem,subjects:C.m[sem].map(r=>subjFromMalla(r,used)),blocks:[],showSat:false,created:Date.now(),updated:Date.now()};
    db.schedules.push(s);persist();
    history.replaceState({v:'carpeta',id:fid},'');go('editor',{id:s.id});
   };
@@ -329,7 +354,7 @@ function vFolder(){
  const f=folderOf(route.id);if(!f){go('horarios',{},true);return}
  const ss=inFolder(f.id);
  app.innerHTML=`${topbar(f.name,true,`<button class="ib" data-act="folder-menu" data-id="${f.id}" aria-label="Opciones de carpeta">${I.more}</button>`)}<main class="main">
- ${ss.length?`<div class="list">${ss.map(s=>`<div class="row"><div class="grow" data-act="open-sched" data-id="${s.id}"><b>${esc(s.name)}</b><span class="mute small">Semestre ${s.sem} · ${s.subjects.length} materias · ${credits(s)} créditos · ${dateTxt(s.updated)}</span><div class="dots">${s.subjects.map(x=>`<i style="--c:${x.color}" title="${esc(x.name)}"></i>`).join('')}</div></div>
+ ${ss.length?`<div class="list">${ss.map(s=>`<div class="row"><div class="grow" data-act="open-sched" data-id="${s.id}"><b>${esc(s.name)}</b><span class="mute small">${careerOf(s).s} · Sem. ${s.sem} · ${s.subjects.length} materias · ${credits(s)} créditos · ${dateTxt(s.updated)}</span><div class="dots">${s.subjects.map(x=>`<i style="--c:${x.color}" title="${esc(x.name)}"></i>`).join('')}</div></div>
   <button class="ib" data-act="dl" data-id="${s.id}" aria-label="Descargar imagen" style="color:var(--red)">${I.dl}</button>
   <button class="ib" data-act="sched-menu" data-id="${s.id}" aria-label="Más opciones">${I.more}</button></div>`).join('')}</div>`
  :`<div class="empty"><p>Esta carpeta está vacía.</p></div>`}
@@ -439,7 +464,7 @@ function renderBlocks(){
   }
  });
  const info=$('#einfo');
- if(info)info.innerHTML=`Sem. ${cur.sem} · ${cur.subjects.length} materias · ${credits(cur)} créditos${clashes?` · <span class="clash">${clashes} bloques se cruzan</span>`:''}`;
+ if(info)info.innerHTML=`${careerOf(cur).s} · Sem. ${cur.sem} · ${cur.subjects.length} materias · ${credits(cur)} créditos${clashes?` · <span class="clash">${clashes} bloques se cruzan</span>`:''}`;
 }
 function trayHidden(){try{return localStorage.getItem('horarios.tray')==='0'}catch(e){return false}}
 function toggleTray(){const w=$('#trayw');if(!w)return;const h=!w.classList.contains('hid');w.classList.toggle('hid',h);w.querySelector('.ttab span').textContent=h?'Materias':'Ocultar';try{localStorage.setItem('horarios.tray',h?'0':'1')}catch(e){}}
@@ -588,19 +613,19 @@ function blockSheet(b){
 
 function subjectsSheet(){
  const inSched=code=>cur.subjects.find(x=>(x.base||x.code)===code&&!x.custom);
- const order=[cur.sem,...Object.keys(MALLA).map(Number).filter(n=>n!==cur.sem)];
+ const M=careerOf(cur).m;const order=[cur.sem,...Object.keys(M).map(Number).filter(n=>n!==cur.sem)];
  const custom=cur.subjects.filter(x=>x.custom);
  openSheet(`<h3>Materias del horario</h3><p class="mute small" style="margin:0 0 12px">Marca o desmarca. Al quitar una materia también se quitan sus bloques (puedes deshacer).</p>
   <details class="sg" open><summary>En este horario · cambiar nombres<span class="mute small">${cur.subjects.length}</span></summary>${cur.subjects.map(q=>`<div class="opt" style="cursor:default"><i style="width:10px;height:28px;border-radius:4px;background:${q.color};flex:none"></i><span style="flex:1">${esc(q.name)} <span class="mute small">${esc(q.code)}</span></span><button class="ib" data-ed="${q.id}" aria-label="Cambiar nombre de ${esc(q.name)}" style="color:var(--red)">${I.edit}</button></div>`).join('')}</details>
-  ${order.map(n=>`<details class="sg" ${n===cur.sem?'open':''}><summary>Semestre ${n}<span class="mute small">${MALLA[n].filter(r=>inSched(r[0])).length}/${MALLA[n].length}</span></summary>
-   ${MALLA[n].map(r=>`<label class="opt"><input type="checkbox" data-code="${esc(r[0])}" data-sem="${n}" ${inSched(r[0])?'checked':''}><span style="flex:1">${(()=>{const q=inSched(r[0]);return q&&(q.name!==r[1]||q.code!==r[0])?`<span class="mute">${esc(r[1])} →</span> ${esc(q.name)} <span class="mute small">${esc(q.code)}</span>`:`${esc(r[1])} <span class="mute small">${esc(r[0])}</span>`})()}</span>${r[2].includes('E')?'<span class="tag">+Ej</span>':''}${r[2].includes('L')?'<span class="tag">+Lab</span>':''}</label>`).join('')}</details>`).join('')}
+  ${order.map(n=>`<details class="sg" ${n===cur.sem?'open':''}><summary>Semestre ${n}<span class="mute small">${M[n].filter(r=>inSched(r[0])).length}/${M[n].length}</span></summary>
+   ${M[n].map(r=>`<label class="opt"><input type="checkbox" data-code="${esc(r[0])}" data-sem="${n}" ${inSched(r[0])?'checked':''}><span style="flex:1">${(()=>{const q=inSched(r[0]);return q&&(q.name!==r[1]||q.code!==r[0])?`<span class="mute">${esc(r[1])} →</span> ${esc(q.name)} <span class="mute small">${esc(q.code)}</span>`:`${esc(r[1])} <span class="mute small">${esc(r[0])}</span>`})()}</span>${r[2].includes('E')?'<span class="tag">+Ej</span>':''}${r[2].includes('L')?'<span class="tag">+Lab</span>':''}</label>`).join('')}</details>`).join('')}
   ${custom.length?`<details class="sg" open><summary>Personalizadas</summary>${custom.map(c=>`<label class="opt"><input type="checkbox" data-cid="${c.id}" checked><span style="flex:1">${esc(c.name)} <span class="mute small">${esc(c.code)}</span></span></label>`).join('')}</details>`:''}
   <form class="cust"><b>Agregar materia personalizada</b><input class="inp" id="cn" placeholder="Nombre (ej.: Ser Dragón)" maxlength="40"><input class="inp" id="cc" placeholder="Código (opcional)" maxlength="14">
    <div class="chk"><label><input type="checkbox" id="ce"> Ejercicios</label><label><input type="checkbox" id="cl"> Laboratorio</label><label>Créditos <input class="inp" id="ccr" type="number" min="0" max="10" value="3" style="width:72px;min-height:40px"></label></div>
    <button class="btn">${I.plus} Agregar</button></form>
   <div class="acts"><button class="btn sec" data-x>Cerrar</button></div>`,(sh,close)=>{
   sh.querySelectorAll('input[data-code]').forEach(ch=>ch.onchange=()=>{
-   const code=ch.dataset.code,row=MALLA[ch.dataset.sem].find(r=>r[0]===code);
+   const code=ch.dataset.code,row=M[ch.dataset.sem].find(r=>r[0]===code);
    if(ch.checked){if(!inSched(code))commit(()=>cur.subjects.push(subjFromMalla(row,cur.subjects.map(x=>x.color))))}
    else{const s=inSched(code);if(s)removeSubj(s)}
   });
@@ -653,7 +678,7 @@ function renderImage(s){
  x.fillStyle='#b0122b';x.fillRect(0,0,W,10);
  x.fillStyle='#1d1b1a';x.font=`700 30px ${F}`;x.textBaseline='alphabetic';x.fillText(s.name,P,P+38);
  const fold=folderOf(s.folder);
- x.fillStyle='#6b6561';x.font=`400 17px ${F}`;x.fillText(`Semestre ${s.sem} · ${s.subjects.length} materias · ${credits(s)} créditos${fold?' · '+fold.name:''}`,P,P+66);
+ x.fillStyle='#6b6561';x.font=`400 17px ${F}`;x.fillText(`${careerOf(s).n} · Semestre ${s.sem} · ${s.subjects.length} materias · ${credits(s)} créditos${fold?' · '+fold.name:''}`,P,P+66);
  const gx=P+LW,gy=P+TH+DH,gh=rows*RH2;
  x.font=`700 16px ${F}`;x.textAlign='center';x.fillStyle='#1d1b1a';
  for(let d=0;d<nd;d++)x.fillText(DAYS_L[d],gx+CW*d+CW/2,gy-14);
@@ -725,7 +750,8 @@ document.addEventListener('click',async e=>{
   case'back':history.length>1&&route.v!=='home'?history.back():go('home',{},true);break;
   case'crear':go('crear');break;
   case'crear-here':go('crear',{folder:id});break;
-  case'pick-sem':go('crear2',{sem:+t.dataset.k,folder:route.folder});break;
+  case'pick-car':go('crear',{car:t.dataset.k,folder:route.folder});break;
+  case'pick-sem':go('crear2',{car:route.car,sem:+t.dataset.k,folder:route.folder});break;
   case'horarios':go('horarios');break;
   case'open-folder':go('carpeta',{id});break;
   case'open-sched':go('editor',{id});break;

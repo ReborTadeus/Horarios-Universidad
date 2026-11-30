@@ -1,7 +1,7 @@
 {
   "name": "Mis Horarios",
   "short_name": "Horarios",
-  "description": "Arma tus horarios por semestre según la malla de Ingeniería en Ciencias de la Computación.",
+  "description": "Arma tus horarios por semestre según la malla de tu carrera (Computación o Industrial).",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
