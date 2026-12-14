@@ -141,6 +141,12 @@ details.sg .opt{border:0;border-top:1px solid var(--line);border-radius:0;margin
 .chk{display:flex;gap:16px;flex-wrap:wrap}
 .chk label{display:flex;align-items:center;gap:6px;min-height:40px}
 .chk input{accent-color:var(--red);width:18px;height:18px}
+.sw8{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.swc{width:42px;height:42px;border-radius:50%;background:var(--c);border:0;cursor:pointer;position:relative;flex:none}
+.swc.on{outline:3px solid var(--ink);outline-offset:3px}
+.swc.cus{background:conic-gradient(#e53935,#fdd835,#43a047,#1e88e5,#8e24aa,#e53935);display:grid;place-items:center;overflow:hidden}
+.swc.cus input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.swc.cus span{width:18px;height:18px;border-radius:50%;background:var(--c);border:2px solid #fff;pointer-events:none}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;font-size:14px;max-width:90vw;text-align:center;animation:fade .2s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @keyframes fade{from{opacity:0}}
@@ -232,7 +238,8 @@ function newFolder(name){const f={id:uid(),name:name.trim()||'Sin nombre',create
 function subjFromMalla(row,used){const c=COLORS.find(x=>!used.includes(x))||COLORS[used.length%COLORS.length];used.push(c);return{id:uid(),code:row[0],base:row[0],name:row[1],x:row[2],cr:row[3],color:c}}
 function mallaRow(code,M=careerOf(cur).m){for(const k in M){const r=M[k].find(q=>q[0]===code);if(r)return r}return null}
 function kindsOf(sub){return['T',...sub.x.split('')]}
-function credits(s){return s.subjects.reduce((a,b)=>a+(+b.cr||0),0)}
+function placed(s){return s.subjects.filter(x=>s.blocks.some(b=>b.sid===x.id)).length}
+function credits(s){return s.subjects.filter(x=>s.blocks.some(b=>b.sid===x.id)).reduce((a,b)=>a+(+b.cr||0),0)}
 function dateTxt(t){return new Date(t).toLocaleDateString('es-EC',{day:'numeric',month:'short'})}
 
 /* ---------- Navegación (soporta botón atrás de Android) ---------- */
@@ -354,7 +361,7 @@ function vFolder(){
  const f=folderOf(route.id);if(!f){go('horarios',{},true);return}
  const ss=inFolder(f.id);
  app.innerHTML=`${topbar(f.name,true,`<button class="ib" data-act="folder-menu" data-id="${f.id}" aria-label="Opciones de carpeta">${I.more}</button>`)}<main class="main">
- ${ss.length?`<div class="list">${ss.map(s=>`<div class="row"><div class="grow" data-act="open-sched" data-id="${s.id}"><b>${esc(s.name)}</b><span class="mute small">${careerOf(s).s} · Sem. ${s.sem} · ${s.subjects.length} materias · ${credits(s)} créditos · ${dateTxt(s.updated)}</span><div class="dots">${s.subjects.map(x=>`<i style="--c:${x.color}" title="${esc(x.name)}"></i>`).join('')}</div></div>
+ ${ss.length?`<div class="list">${ss.map(s=>`<div class="row"><div class="grow" data-act="open-sched" data-id="${s.id}"><b>${esc(s.name)}</b><span class="mute small">${careerOf(s).s} · Sem. ${s.sem} · ${placed(s)} materias · ${credits(s)} créditos · ${dateTxt(s.updated)}</span><div class="dots">${s.subjects.map(x=>`<i style="--c:${x.color}" title="${esc(x.name)}"></i>`).join('')}</div></div>
   <button class="ib" data-act="dl" data-id="${s.id}" aria-label="Descargar imagen" style="color:var(--red)">${I.dl}</button>
   <button class="ib" data-act="sched-menu" data-id="${s.id}" aria-label="Más opciones">${I.more}</button></div>`).join('')}</div>`
  :`<div class="empty"><p>Esta carpeta está vacía.</p></div>`}
@@ -436,7 +443,7 @@ function renderTray(){
  t.innerHTML=h;
  const hint=$('#hint');
  if(armed){const s=subj(armed.sid);hint.className='hint arm';hint.textContent=`Toca una hora en la grilla para colocar «${s?s.name:''}${armed.k!=='T'?' · '+KIND[armed.k]:''}»`}
- else{hint.className='hint';hint.textContent=cur.blocks.length?'Toca un bloque para editarlo · arrastra su borde inferior para alargarlo':'Arrastra un bloque hacia arriba a la grilla, o tócalo y luego toca la hora'}
+ else{hint.className='hint';hint.textContent=cur.blocks.length?'Toca un bloque para editarlo · mantén presionada una materia de la barra para cambiar su color o quitarla':'Arrastra un bloque hacia arriba a la grilla, o tócalo y luego toca la hora · mantén presionado para color o quitar'}
  cols.forEach(c=>c.classList.toggle('arm',!!armed));
 }
 function layoutDay(list){
@@ -464,7 +471,7 @@ function renderBlocks(){
   }
  });
  const info=$('#einfo');
- if(info)info.innerHTML=`${careerOf(cur).s} · Sem. ${cur.sem} · ${cur.subjects.length} materias · ${credits(cur)} créditos${clashes?` · <span class="clash">${clashes} bloques se cruzan</span>`:''}`;
+ if(info)info.innerHTML=`${careerOf(cur).s} · Sem. ${cur.sem} · ${placed(cur)}/${cur.subjects.length} materias · ${credits(cur)} créditos${clashes?` · <span class="clash">${clashes} bloques se cruzan</span>`:''}`;
 }
 function trayHidden(){try{return localStorage.getItem('horarios.tray')==='0'}catch(e){return false}}
 function toggleTray(){const w=$('#trayw');if(!w)return;const h=!w.classList.contains('hid');w.classList.toggle('hid',h);w.querySelector('.ttab span').textContent=h?'Materias':'Ocultar';try{localStorage.setItem('horarios.tray',h?'0':'1')}catch(e){}}
@@ -493,12 +500,13 @@ function showPv(col,start,dur,color,label){
  pv.textContent=label||`${fmt(start)}–${fmt(start+dur)}`;
 }
 function hidePv(){if(pv){pv.remove()}}
-function stopDrag(){if(ghost){ghost.remove();ghost=null}hidePv();cancelAnimationFrame(raf);raf=0;if(drag&&drag.el)drag.el.classList.remove('lift');drag=null}
+function stopDrag(){if(drag&&drag.lpT)clearTimeout(drag.lpT);if(ghost){ghost.remove();ghost=null}hidePv();cancelAnimationFrame(raf);raf=0;if(drag&&drag.el)drag.el.classList.remove('lift');drag=null}
 
 document.addEventListener('pointerdown',e=>{
  if(route.v!=='editor'||sheets.length)return;
  const chip=e.target.closest('.chip[data-s]'),blk=e.target.closest('.blk');
- if(chip){drag={t:'new',sid:chip.dataset.s,k:chip.dataset.k,sx:e.clientX,sy:e.clientY,pid:e.pointerId,on:false,mouse:e.pointerType==='mouse',chip};return}
+ if(chip){drag={t:'new',sid:chip.dataset.s,k:chip.dataset.k,sx:e.clientX,sy:e.clientY,pid:e.pointerId,on:false,mouse:e.pointerType==='mouse',chip};
+  const d=drag;d.lpT=setTimeout(()=>{if(drag===d&&!d.on){drag=null;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}const q=subj(d.sid);if(q)subjectMenu(q)}},550);return}
  if(blk){const b=cur.blocks.find(x=>x.id===blk.dataset.id);if(!b)return;const r=blk.getBoundingClientRect();
   drag={t:e.target.classList.contains('rhd')?'resize':'move',b,el:blk,sx:e.clientX,sy:e.clientY,pid:e.pointerId,on:false,off:Math.max(0,Math.floor((e.clientY-r.top)/RH()))};
   try{blk.setPointerCapture(e.pointerId)}catch(_){}}
@@ -507,10 +515,11 @@ document.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.pid)return;
  lastPt={x:e.clientX,y:e.clientY};
  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+ if(drag.lpT&&Math.hypot(dx,dy)>8){clearTimeout(drag.lpT);drag.lpT=0}
  if(!drag.on){
   if(drag.t==='new'){
    if(drag.mouse?Math.hypot(dx,dy)>6:(dy<-8&&Math.abs(dy)>Math.abs(dx)*1.1)){
-    drag.on=true;armed=null;renderTray();
+    drag.on=true;clearTimeout(drag.lpT);armed=null;renderTray();
     const s=subj(drag.sid);ghost=document.createElement('div');ghost.className='ghost';ghost.style.setProperty('--c',s.color);
     ghost.textContent=s.name+(drag.k!=='T'?' · '+KIND[drag.k]:'');document.body.append(ghost);
    }else return;
@@ -568,6 +577,7 @@ document.addEventListener('pointerup',e=>{
   else renderBlocks();
  }else renderBlocks();
 });
+document.addEventListener('contextmenu',e=>{if(route.v==='editor'&&e.target.closest('.chip[data-s]'))e.preventDefault()});
 document.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.pid){stopDrag();renderBlocks()}});
 document.addEventListener('keydown',e=>{
  if(route.v!=='editor')return;
@@ -587,7 +597,7 @@ function blockSheet(b){
  const s=subj(b.sid);if(!s)return;
  const nd=cur.showSat?6:5;
  const times=[];for(let m=START;m<END;m+=30)times.push(m);
- openSheet(`<h3>${esc(s.name)}</h3><p class="mute small" style="margin:0 0 10px">${esc(s.code)} · ${KIND[b.k]}</p><button class="btn sec" id="bed" style="min-height:40px;font-size:14px;margin-bottom:14px">${I.edit} Cambiar nombre de la materia</button>
+ openSheet(`<h3>${esc(s.name)}</h3><p class="mute small" style="margin:0 0 10px">${esc(s.code)} · ${KIND[b.k]}</p><button class="btn sec" id="bed" style="min-height:40px;font-size:14px;margin-bottom:14px">${I.edit} Nombre, color o quitar materia</button>
   <div class="selr field"><label><span class="small mute">Día</span><select class="inp" id="bd">${DAYS_L.slice(0,nd).map((d,i)=>`<option value="${i}" ${i===b.day?'selected':''}>${d}</option>`).join('')}</select></label>
   <label><span class="small mute">Inicio</span><select class="inp" id="bs">${times.map(m=>`<option value="${m}" ${m===b.start?'selected':''}>${fmt(m)}</option>`).join('')}</select></label></div>
   <div class="field"><span>Duración</span><div class="step"><button class="btn sec" id="dm" aria-label="Menos 30 minutos">−</button><b id="dv">${durTxt(b.dur)}</b><button class="btn sec" id="dp" aria-label="Más 30 minutos">+</button></div></div>
@@ -605,7 +615,7 @@ function blockSheet(b){
   sh.querySelector('#bp').onchange=e=>setProf(e.target.value.trim());
   const setNrc=v=>{if(v!==nrcOf(s,b.k))commit(()=>{s.nrc={...(s.nrc||{}),[b.k]:v}})};
   sh.querySelector('#bn').onchange=e=>setNrc(e.target.value.trim());
-  sh.querySelector('#bed').onclick=()=>close(()=>editSubject(s,()=>blockSheet(b)));
+  sh.querySelector('#bed').onclick=()=>close(()=>subjectMenu(s,()=>{if(cur.blocks.includes(b))blockSheet(b)}));
   sh.querySelector('#bx').onclick=()=>close(()=>commit(()=>{cur.blocks=cur.blocks.filter(x=>x!==b)}));
   sh.querySelector('#bok').onclick=()=>{setProf(sh.querySelector('#bp').value.trim());setNrc(sh.querySelector('#bn').value.trim());const r=sh.querySelector('#br');if(r.value.trim()!==b.room)commit(()=>{b.room=r.value.trim()});close()};
  });
@@ -616,7 +626,7 @@ function subjectsSheet(){
  const M=careerOf(cur).m;const order=[cur.sem,...Object.keys(M).map(Number).filter(n=>n!==cur.sem)];
  const custom=cur.subjects.filter(x=>x.custom);
  openSheet(`<h3>Materias del horario</h3><p class="mute small" style="margin:0 0 12px">Marca o desmarca. Al quitar una materia también se quitan sus bloques (puedes deshacer).</p>
-  <details class="sg" open><summary>En este horario · cambiar nombres<span class="mute small">${cur.subjects.length}</span></summary>${cur.subjects.map(q=>`<div class="opt" style="cursor:default"><i style="width:10px;height:28px;border-radius:4px;background:${q.color};flex:none"></i><span style="flex:1">${esc(q.name)} <span class="mute small">${esc(q.code)}</span></span><button class="ib" data-ed="${q.id}" aria-label="Cambiar nombre de ${esc(q.name)}" style="color:var(--red)">${I.edit}</button></div>`).join('')}</details>
+  <details class="sg" open><summary>En este horario · nombre, color o quitar<span class="mute small">${cur.subjects.length}</span></summary>${cur.subjects.map(q=>`<div class="opt" style="cursor:default"><i style="width:10px;height:28px;border-radius:4px;background:${q.color};flex:none"></i><span style="flex:1">${esc(q.name)} <span class="mute small">${esc(q.code)}</span></span><button class="ib" data-ed="${q.id}" aria-label="Editar ${esc(q.name)}" style="color:var(--red)">${I.edit}</button><button class="ib" data-rm="${q.id}" aria-label="Quitar ${esc(q.name)}" style="color:#d23a3a">${I.trash}</button></div>`).join('')}</details>
   ${order.map(n=>`<details class="sg" ${n===cur.sem?'open':''}><summary>Semestre ${n}<span class="mute small">${M[n].filter(r=>inSched(r[0])).length}/${M[n].length}</span></summary>
    ${M[n].map(r=>`<label class="opt"><input type="checkbox" data-code="${esc(r[0])}" data-sem="${n}" ${inSched(r[0])?'checked':''}><span style="flex:1">${(()=>{const q=inSched(r[0]);return q&&(q.name!==r[1]||q.code!==r[0])?`<span class="mute">${esc(r[1])} →</span> ${esc(q.name)} <span class="mute small">${esc(q.code)}</span>`:`${esc(r[1])} <span class="mute small">${esc(r[0])}</span>`})()}</span>${r[2].includes('E')?'<span class="tag">+Ej</span>':''}${r[2].includes('L')?'<span class="tag">+Lab</span>':''}</label>`).join('')}</details>`).join('')}
   ${custom.length?`<details class="sg" open><summary>Personalizadas</summary>${custom.map(c=>`<label class="opt"><input type="checkbox" data-cid="${c.id}" checked><span style="flex:1">${esc(c.name)} <span class="mute small">${esc(c.code)}</span></span></label>`).join('')}</details>`:''}
@@ -629,7 +639,8 @@ function subjectsSheet(){
    if(ch.checked){if(!inSched(code))commit(()=>cur.subjects.push(subjFromMalla(row,cur.subjects.map(x=>x.color))))}
    else{const s=inSched(code);if(s)removeSubj(s)}
   });
-  sh.querySelectorAll('[data-ed]').forEach(bt=>bt.onclick=()=>{const q=subj(bt.dataset.ed);if(q)close(()=>editSubject(q,subjectsSheet))});
+  sh.querySelectorAll('[data-ed]').forEach(bt=>bt.onclick=()=>{const q=subj(bt.dataset.ed);if(q)close(()=>subjectMenu(q,subjectsSheet))});
+  sh.querySelectorAll('[data-rm]').forEach(bt=>bt.onclick=()=>{const q=subj(bt.dataset.rm);if(q)close(()=>{removeSubj(q);toast('«'+q.name+'» quitada · puedes deshacer');subjectsSheet()})});
   sh.querySelectorAll('input[data-cid]').forEach(ch=>ch.onchange=()=>{const s=subj(ch.dataset.cid);if(!ch.checked&&s){removeSubj(s);ch.closest('label').remove()}});
   sh.querySelector('form').onsubmit=e=>{e.preventDefault();const n=sh.querySelector('#cn').value.trim();if(!n){sh.querySelector('#cn').focus();return}
    const x=(sh.querySelector('#ce').checked?'E':'')+(sh.querySelector('#cl').checked?'L':'');
@@ -651,6 +662,21 @@ function editSubject(q,back){
   sh.querySelector('form').onsubmit=e=>{e.preventDefault();const nv=n.value.trim();if(!nv){n.focus();return}const cv=c.value.trim()||'—';
    if(nv!==q.name||cv!==q.code)commit(()=>{if(!q.custom&&!q.base)q.base=q.code;q.name=nv;q.code=cv});
    close(()=>{toast('Nombre actualizado');back&&back()})};
+ });
+}
+function subjectMenu(q,back){
+ const n=cur.blocks.filter(b=>b.sid===q.id).length;
+ openSheet(`<h3>${esc(q.name)}</h3><p class="mute small" style="margin:0 0 14px">${esc(q.code)} · ${n} ${n===1?'bloque':'bloques'} en la grilla</p>
+  <div class="field"><span>Color</span><div class="sw8">${COLORS.map(c=>`<button class="swc ${c===q.color?'on':''}" data-c="${c}" style="--c:${c}" aria-label="Color ${c}"></button>`).join('')}<label class="swc cus ${COLORS.includes(q.color)?'':'on'}" style="--c:${q.color}" aria-label="Otro color"><span></span><input type="color" value="${q.color}"></label></div></div>
+  <div class="menu"><button data-m="ren">${I.rename} Cambiar nombre o código</button><button data-m="del" class="del">${I.trash} Quitar del horario${n?(n===1?' (y su bloque)':` (y sus ${n} bloques)`):''}</button></div>
+  <div class="acts"><button class="btn" data-x>Listo</button></div>`,(sh,close)=>{
+  const mark=c=>{sh.querySelectorAll('.swc').forEach(x=>x.classList.toggle('on',x.dataset.c===c));const cu=sh.querySelector('.swc.cus');cu.style.setProperty('--c',c);if(!COLORS.includes(c))cu.classList.add('on')};
+  const setC=c=>{if(c&&c!==q.color){commit(()=>{q.color=c});mark(c)}};
+  sh.querySelectorAll('.swc[data-c]').forEach(b=>b.onclick=()=>setC(b.dataset.c));
+  sh.querySelector('.swc.cus input').onchange=e=>setC(e.target.value);
+  sh.querySelector('[data-m=ren]').onclick=()=>close(()=>editSubject(q,()=>subjectMenu(q,back)));
+  sh.querySelector('[data-m=del]').onclick=()=>close(()=>{removeSubj(q);toast('«'+q.name+'» quitada · puedes deshacer')});
+  sh.querySelector('[data-x]').onclick=()=>close(back);
  });
 }
 function removeSubj(s){commit(()=>{cur.subjects=cur.subjects.filter(x=>x.id!==s.id);cur.blocks=cur.blocks.filter(b=>b.sid!==s.id);if(armed&&armed.sid===s.id)armed=null})}
@@ -678,7 +704,7 @@ function renderImage(s){
  x.fillStyle='#b0122b';x.fillRect(0,0,W,10);
  x.fillStyle='#1d1b1a';x.font=`700 30px ${F}`;x.textBaseline='alphabetic';x.fillText(s.name,P,P+38);
  const fold=folderOf(s.folder);
- x.fillStyle='#6b6561';x.font=`400 17px ${F}`;x.fillText(`${careerOf(s).n} · Semestre ${s.sem} · ${s.subjects.length} materias · ${credits(s)} créditos${fold?' · '+fold.name:''}`,P,P+66);
+ x.fillStyle='#6b6561';x.font=`400 17px ${F}`;x.fillText(`${careerOf(s).n} · Semestre ${s.sem} · ${placed(s)} materias · ${credits(s)} créditos${fold?' · '+fold.name:''}`,P,P+66);
  const gx=P+LW,gy=P+TH+DH,gh=rows*RH2;
  x.font=`700 16px ${F}`;x.textAlign='center';x.fillStyle='#1d1b1a';
  for(let d=0;d<nd;d++)x.fillText(DAYS_L[d],gx+CW*d+CW/2,gy-14);
